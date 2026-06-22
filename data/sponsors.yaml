@@ -1,25 +1,12 @@
 # Cross-year sponsor registry for the BSides Aarhus org hub.
 #
 # One entry per sponsor. Each `editions` entry records a year the sponsor backed
-# us and the tier they were at that year — the Sponsors page renders a year badge
-# per edition (linking to that year's subdomain).
+# us — the Sponsors page renders a year badge per edition (linking to that year's
+# subdomain).
 #
 # To add a past/future edition for a sponsor, append to its `editions` list.
 # NOTE: 2025 (EAAA Kickoff) sponsor data still needs to be filled in — add
-# `{ year: 2025, tier: ... }` entries to the sponsors who supported that edition.
-
-# Tier display labels + ordering (most prominent first).
-tiers:
-  - level: "community-partner"
-    name: { en: "Community Partner", da: "Fællesskabspartner" }
-  - level: "community-friend"
-    name: { en: "Community Friend", da: "Fællesskabsven" }
-  - level: "community-food-friend"
-    name: { en: "Community Food Friend", da: "Fællesskabs Madven" }
-  - level: "community-student-friend"
-    name: { en: "Community Student Friend", da: "Fællesskabs Studenterven" }
-  - level: "venue-sponsor"
-    name: { en: "Venue Sponsor", da: "Lokationssponsor" }
+# `{ year: 2025 }` entries to the sponsors who supported that edition.
 
 sponsors:
   - name: "Aarhus Kommune"
@@ -30,7 +17,7 @@ sponsors:
       en: "The municipality of Aarhus supports the local tech and security community as part of its efforts to strengthen Aarhus as a hub for digital talent and innovation."
       da: "Aarhus Kommune støtter det lokale tech- og sikkerhedsfællesskab som en del af indsatsen for at styrke Aarhus som knudepunkt for digitalt talent og innovation."
     editions:
-      - { year: 2026, tier: "community-partner" }
+      - { year: 2026 }
 
   - name: "Truesec"
     url: "https://truesec.com"
@@ -39,7 +26,7 @@ sponsors:
       en: "Truesec is a Nordic cybersecurity company specialising in incident response, threat intelligence, and proactive security services for organisations across Europe."
       da: "Truesec er et nordisk cybersikkerhedsfirma, der specialiserer sig i incident response, trusselsefterretning og proaktive sikkerhedsydelser for organisationer i hele Europa."
     editions:
-      - { year: 2026, tier: "community-partner" }
+      - { year: 2026 }
 
   - name: "Baldur Security"
     url: "https://baldur.dk"
@@ -48,7 +35,7 @@ sponsors:
       en: "Baldur Security is a Danish cybersecurity company helping organisations strengthen their security posture through advisory, offensive testing, and training services."
       da: "Baldur Security er et dansk cybersikkerhedsfirma, der hjælper organisationer med at styrke deres sikkerhed gennem rådgivning, offensiv test og træning."
     editions:
-      - { year: 2026, tier: "community-friend" }
+      - { year: 2026 }
 
   - name: "Sticker Mule"
     url: "https://www.stickermule.com"
@@ -58,7 +45,7 @@ sponsors:
       en: "Sticker Mule is the easiest way to buy custom printed products. They make ordering fast, easy and fun, and sponsored the stickers for BSides Aarhus."
       da: "Sticker Mule er den nemmeste måde at købe custom printede produkter på. De gør bestilling hurtig, nem og sjov og sponsorerede klistermærkerne til BSides Aarhus."
     editions:
-      - { year: 2026, tier: "community-friend" }
+      - { year: 2026 }
 
   - name: "Semgrep"
     url: "https://semgrep.dev"
@@ -67,7 +54,7 @@ sponsors:
       en: "Semgrep is a fast, open-source static analysis platform that helps developers and security teams find bugs and vulnerabilities in code, scanning dozens of languages with lightweight, customisable rules."
       da: "Semgrep er en hurtig, open source-platform til statisk kodeanalyse, der hjælper udviklere og sikkerhedsteams med at finde fejl og sårbarheder i kode på tværs af mange programmeringssprog med letvægts og tilpasselige regler."
     editions:
-      - { year: 2026, tier: "community-food-friend" }
+      - { year: 2026 }
 
   - name: "A. Hoffskov Consult"
     url: "https://ahoffskov.dk"
@@ -76,7 +63,7 @@ sponsors:
       en: "A. Hoffskov Consult is a Danish security advisory specialising in governance, risk and compliance, helping organisations build and optimise ISO 27001 information security management and meet NIS2, DORA, and CRA requirements through pragmatic, business-aligned guidance."
       da: "A. Hoffskov Consult er et dansk sikkerhedsrådgivningsfirma med speciale i governance, risk og compliance, der hjælper organisationer med at opbygge og optimere ISO 27001-informationssikkerhedsledelse samt efterleve NIS2, DORA og CRA gennem pragmatisk, forretningsnær rådgivning."
     editions:
-      - { year: 2026, tier: "community-food-friend" }
+      - { year: 2026 }
 
   - name: "Tech Hub Aarhus"
     url: "https://techhubaarhus.dk"
@@ -85,7 +72,7 @@ sponsors:
       en: "Tech Hub Aarhus connects the city's tech community through events, meetups, and partnerships that bring together developers, startups, and established companies."
       da: "Tech Hub Aarhus forbinder byens tech-miljø gennem arrangementer, meetups og partnerskaber, der samler udviklere, startups og etablerede virksomheder."
     editions:
-      - { year: 2026, tier: "community-student-friend" }
+      - { year: 2026 }
       - { year: 2025 }
 
   - name: "Danske Bank"
@@ -95,7 +82,7 @@ sponsors:
       en: "Danske Bank is one of the largest financial institutions in the Nordics, with a strong focus on cyber security and a long-standing engagement with the security community."
       da: "Danske Bank er en af de største finansielle koncerner i Norden med et stærkt fokus på cybersikkerhed og et mangeårigt engagement i sikkerhedsfællesskabet."
     editions:
-      - { year: 2026, tier: "community-student-friend" }
+      - { year: 2026 }
 
   - name: "Incuba"
     url: "https://incuba.dk"
@@ -105,7 +92,7 @@ sponsors:
       en: "INCUBA is a science park at Katrinebjerg in Aarhus and home to growing tech companies. INCUBA Next hosted BSides Aarhus 2026."
       da: "INCUBA er en forskerpark på Katrinebjerg i Aarhus og hjemsted for voksende tech-virksomheder. INCUBA Next var vært for BSides Aarhus 2026."
     editions:
-      - { year: 2026, tier: "venue-sponsor" }
+      - { year: 2026 }
 
   - name: "Aarhus Universitet"
     url: "https://au.dk"
@@ -114,9 +101,9 @@ sponsors:
       en: "Aarhus University is one of Denmark's leading research universities, with strong programmes in computer science and information security at the Department of Computer Science on Katrinebjerg."
       da: "Aarhus Universitet er et af Danmarks førende forskningsuniversiteter med stærke programmer inden for datalogi og informationssikkerhed på Institut for Datalogi på Katrinebjerg."
     editions:
-      - { year: 2026, tier: "venue-sponsor" }
+      - { year: 2026 }
 
-  # ---- 2025 Kickoff sponsors (untiered on the old site) ----
+  # ---- 2025 Kickoff sponsors ----
   - name: "Erhvervsakademi Aarhus"
     url: "https://www.eaaa.dk/"
     logo: "/images/sponsors/eaaa.png"

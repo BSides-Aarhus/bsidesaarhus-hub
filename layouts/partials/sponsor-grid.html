@@ -1,47 +1,5 @@
 {{ $lang := site.Language.Lang }}
-{{/* Build tier label map + ordering + level->index lookup. */}}
-{{ $tierMeta := dict }}{{ $tierOrder := slice }}{{ $tierIndex := dict }}
-{{ range $i, $t := site.Data.sponsors.tiers }}
-  {{ $tierMeta = merge $tierMeta (dict $t.level (index $t.name $lang)) }}
-  {{ $tierOrder = $tierOrder | append $t.level }}
-  {{ $tierIndex = merge $tierIndex (dict $t.level $i) }}
-{{ end }}
-
-{{/* Group each sponsor by the most prominent tier across all its editions.
-     Sponsors with no tiered edition fall into the "Past supporters" group. */}}
-{{ range $ti, $level := $tierOrder }}
-  {{ $cards := slice }}
-  {{ range $s := site.Data.sponsors.sponsors }}
-    {{ $best := 999 }}
-    {{ range $s.editions }}
-      {{ with .tier }}
-        {{ $idx := index $tierIndex . }}
-        {{ if and (ne $idx nil) (lt $idx $best) }}{{ $best = $idx }}{{ end }}
-      {{ end }}
-    {{ end }}
-    {{ if eq $best $ti }}{{ $cards = $cards | append $s }}{{ end }}
-  {{ end }}
-  {{ if $cards }}
-  <div class="sponsor-tier sponsor-tier--{{ $level }}">
-    <h3>{{ index $tierMeta $level }}</h3>
-    <div class="sponsor-list">
-      {{ range $cards }}{{ partial "sponsor-card.html" (dict "s" . "tierMeta" $tierMeta "lang" $lang) }}{{ end }}
-    </div>
-  </div>
-  {{ end }}
-{{ end }}
-
-{{ $other := slice }}
-{{ range $s := site.Data.sponsors.sponsors }}
-  {{ $hasTier := false }}
-  {{ range $s.editions }}{{ with .tier }}{{ $hasTier = true }}{{ end }}{{ end }}
-  {{ if not $hasTier }}{{ $other = $other | append $s }}{{ end }}
-{{ end }}
-{{ if $other }}
-<div class="sponsor-tier sponsor-tier--other">
-  <h3>{{ if eq $lang "da" }}Tidligere støtter{{ else }}Past supporters{{ end }}</h3>
-  <div class="sponsor-list">
-    {{ range $other }}{{ partial "sponsor-card.html" (dict "s" . "tierMeta" $tierMeta "lang" $lang) }}{{ end }}
-  </div>
+{{/* Flat list of all sponsors. Each card shows a year badge per edition. */}}
+<div class="sponsor-list">
+  {{ range site.Data.sponsors.sponsors }}{{ partial "sponsor-card.html" (dict "s" . "lang" $lang) }}{{ end }}
 </div>
-{{ end }}

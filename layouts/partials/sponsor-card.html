@@ -1,5 +1,5 @@
-{{/* Renders one sponsor card. Context: (dict "s" <sponsor> "tierMeta" <map> "lang" <lang>) */}}
-{{ $s := .s }}{{ $lang := .lang }}{{ $tierMeta := .tierMeta }}
+{{/* Renders one sponsor card. Context: (dict "s" <sponsor> "lang" <lang>) */}}
+{{ $s := .s }}{{ $lang := .lang }}
 {{ $desc := "" }}{{ with $s.description }}{{ $desc = index . $lang }}{{ end }}
 <div class="sponsor-card">
   <a class="sponsor-logo-link{{ if $s.darkBg }} sponsor-logo--light-bg{{ end }}" href="{{ $s.url }}" target="_blank" rel="noopener">
@@ -13,7 +13,7 @@
     <h4 class="sponsor-name"><a href="{{ $s.url }}" target="_blank" rel="noopener">{{ $s.name }}</a></h4>
     <div class="sponsor-badges">
       {{ range sort $s.editions "year" }}
-      <a class="sponsor-badge" href="https://{{ .year }}.bsidesaarhus.dk/" title="{{ with .tier }}{{ index $tierMeta . }} · {{ end }}{{ .year }}">{{ .year }}</a>
+      <a class="sponsor-badge" href="https://{{ .year }}.bsidesaarhus.dk/" title="BSides Aarhus {{ .year }}">{{ .year }}</a>
       {{ end }}
     </div>
     {{ with $desc }}<p class="sponsor-description">{{ . | safeHTML }}</p>{{ end }}
