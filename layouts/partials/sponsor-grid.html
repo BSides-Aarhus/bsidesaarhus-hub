@@ -1,40 +1,47 @@
 {{ $lang := site.Language.Lang }}
-{{/* Cross-year sponsor grid: one card per sponsor with a year badge per edition,
-     grouped by the highest tier the sponsor has ever held. */}}
-{{ $tierMeta := dict }}
-{{ range site.Data.sponsors.tiers }}{{ $tierMeta = merge $tierMeta (dict .level (index .name $lang)) }}{{ end }}
+{{/* Build tier label map + ordering + level->index lookup. */}}
+{{ $tierMeta := dict }}{{ $tierOrder := slice }}{{ $tierIndex := dict }}
+{{ range $i, $t := site.Data.sponsors.tiers }}
+  {{ $tierMeta = merge $tierMeta (dict $t.level (index $t.name $lang)) }}
+  {{ $tierOrder = $tierOrder | append $t.level }}
+  {{ $tierIndex = merge $tierIndex (dict $t.level $i) }}
+{{ end }}
 
-{{ range site.Data.sponsors.tiers }}
-  {{ $level := .level }}
-  {{/* Sponsors whose top (first-listed) edition tier matches this level. */}}
-  {{ $group := where site.Data.sponsors.sponsors "editions" "!=" nil }}
-  {{ $inTier := slice }}
-  {{ range $group }}
-    {{ $top := index .editions 0 }}
-    {{ if eq $top.tier $level }}{{ $inTier = $inTier | append . }}{{ end }}
-  {{ end }}
-  {{ if $inTier }}
-  <div class="sponsor-tier sponsor-tier--{{ $level }}">
-    <h3>{{ index .name $lang }}</h3>
-    <div class="sponsor-list">
-      {{ range $inTier }}
-      {{ $desc := "" }}{{ with .description }}{{ $desc = index . $lang }}{{ end }}
-      <div class="sponsor-card">
-        <a class="sponsor-logo-link{{ if .darkBg }} sponsor-logo--light-bg{{ end }}" href="{{ .url }}" target="_blank" rel="noopener">
-          <img src="{{ .logo }}" alt="{{ .name }}" loading="lazy">
-        </a>
-        <div class="sponsor-body">
-          <h4 class="sponsor-name"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></h4>
-          <div class="sponsor-badges">
-            {{ range sort .editions "year" }}
-            <a class="sponsor-badge" href="https://{{ .year }}.bsidesaarhus.dk/" title="{{ index $tierMeta .tier }} · {{ .year }}">{{ .year }}</a>
-            {{ end }}
-          </div>
-          {{ with $desc }}<p class="sponsor-description">{{ . | safeHTML }}</p>{{ end }}
-        </div>
-      </div>
+{{/* Group each sponsor by the most prominent tier across all its editions.
+     Sponsors with no tiered edition fall into the "Past supporters" group. */}}
+{{ range $ti, $level := $tierOrder }}
+  {{ $cards := slice }}
+  {{ range $s := site.Data.sponsors.sponsors }}
+    {{ $best := 999 }}
+    {{ range $s.editions }}
+      {{ with .tier }}
+        {{ $idx := index $tierIndex . }}
+        {{ if and (ne $idx nil) (lt $idx $best) }}{{ $best = $idx }}{{ end }}
       {{ end }}
+    {{ end }}
+    {{ if eq $best $ti }}{{ $cards = $cards | append $s }}{{ end }}
+  {{ end }}
+  {{ if $cards }}
+  <div class="sponsor-tier sponsor-tier--{{ $level }}">
+    <h3>{{ index $tierMeta $level }}</h3>
+    <div class="sponsor-list">
+      {{ range $cards }}{{ partial "sponsor-card.html" (dict "s" . "tierMeta" $tierMeta "lang" $lang) }}{{ end }}
     </div>
   </div>
   {{ end }}
+{{ end }}
+
+{{ $other := slice }}
+{{ range $s := site.Data.sponsors.sponsors }}
+  {{ $hasTier := false }}
+  {{ range $s.editions }}{{ with .tier }}{{ $hasTier = true }}{{ end }}{{ end }}
+  {{ if not $hasTier }}{{ $other = $other | append $s }}{{ end }}
+{{ end }}
+{{ if $other }}
+<div class="sponsor-tier sponsor-tier--other">
+  <h3>{{ if eq $lang "da" }}Tidligere støtter{{ else }}Past supporters{{ end }}</h3>
+  <div class="sponsor-list">
+    {{ range $other }}{{ partial "sponsor-card.html" (dict "s" . "tierMeta" $tierMeta "lang" $lang) }}{{ end }}
+  </div>
+</div>
 {{ end }}

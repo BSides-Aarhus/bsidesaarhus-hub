@@ -1327,3 +1327,12 @@ h3 { font-size: 1.25rem; }
   transition: border-color .2s, color .2s;
 }
 .sponsor-badge:hover { border-color: var(--color-accent); color: var(--color-text); }
+
+/* Sponsor logo fallback — shown until a logo image is added. */
+.sponsor-name-fallback {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  text-align: center;
+}

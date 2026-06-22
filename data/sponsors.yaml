@@ -86,6 +86,7 @@ sponsors:
       da: "Tech Hub Aarhus forbinder byens tech-miljø gennem arrangementer, meetups og partnerskaber, der samler udviklere, startups og etablerede virksomheder."
     editions:
       - { year: 2026, tier: "community-student-friend" }
+      - { year: 2025 }
 
   - name: "Danske Bank"
     url: "https://danskebank.dk"
@@ -114,3 +115,23 @@ sponsors:
       da: "Aarhus Universitet er et af Danmarks førende forskningsuniversiteter med stærke programmer inden for datalogi og informationssikkerhed på Institut for Datalogi på Katrinebjerg."
     editions:
       - { year: 2026, tier: "venue-sponsor" }
+
+  # ---- 2025 Kickoff sponsors (untiered on the old site) ----
+  - name: "Erhvervsakademi Aarhus"
+    url: "https://www.eaaa.dk/"
+    logo: "/images/sponsors/eaaa.png"
+    darkBg: true
+    editions:
+      - { year: 2025 }
+
+  - name: "Systematic"
+    url: "https://systematic.com/"
+    logo: "/images/sponsors/sse_logo_corpblue_cmyk.png"
+    editions:
+      - { year: 2025 }
+
+  - name: "Tech City Aarhus"
+    url: "https://techcityaarhus.com/"
+    logo: "/images/sponsors/TechCity_Logo.png"
+    editions:
+      - { year: 2025 }
