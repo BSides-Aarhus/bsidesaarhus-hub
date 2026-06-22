@@ -1,0 +1,30 @@
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="{{ "/" | relLangURL }}" class="nav-logo">
+      <picture>
+        <source srcset="{{ "images/logo.webp" | relURL }}" type="image/webp">
+        <img src="{{ "images/logo.png" | relURL }}" alt="BSides Aarhus" class="nav-logo-img">
+      </picture>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="{{ "/#editions" | relLangURL }}">{{ if eq site.Language.Lang "da" }}Udgaver{{ else }}Editions{{ end }}</a></li>
+      <li><a href="{{ "/sponsors/" | relLangURL }}"{{ if eq .Section "sponsors" }} class="active"{{ end }}>{{ if eq site.Language.Lang "da" }}Sponsorer{{ else }}Sponsors{{ end }}</a></li>
+    </ul>
+    <div class="lang-switch">
+      {{ if .IsTranslated }}
+        {{ range .Translations }}
+        <a href="{{ .Permalink }}" class="lang-link" title="{{ .Language.LanguageName }}">{{ .Language.LanguageName }}</a>
+        {{ end }}
+      {{ else }}
+        {{ range site.Languages }}
+          {{ if ne .Lang site.Language.Lang }}
+          <a href="{{ "" | absLangURL }}" class="lang-link" title="{{ .LanguageName }}">{{ .LanguageName }}</a>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</nav>

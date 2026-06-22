@@ -1,0 +1,255 @@
+# Navigation
+[nav_home]
+other = "Home"
+[nav_agenda]
+other = "Agenda"
+[nav_tickets]
+other = "Tickets"
+[nav_sponsors]
+other = "Sponsors"
+[nav_cfp]
+other = "Call for Papers"
+[nav_faq]
+other = "FAQ"
+[nav_venue]
+other = "Venue"
+
+# Hero
+[hero_subtitle]
+other = "Security Conference 2026"
+[hero_date]
+other = "June 20, 2026"
+[hero_location]
+other = "INCUBA Next, Katrinebjerg, Aarhus"
+
+# CTAs
+[cta_tickets]
+other = "Get Tickets"
+[cta_cfp]
+other = "Submit a Talk"
+[cta_sponsors]
+other = "Become a Sponsor"
+
+# Countdown
+[countdown_days]
+other = "Days"
+[countdown_hours]
+other = "Hours"
+[countdown_minutes]
+other = "Minutes"
+[countdown_seconds]
+other = "Seconds"
+[status_session]
+other = "Session in progress"
+[status_networking]
+other = "Networking in progress"
+[status_breakfast]
+other = "Breakfast in progress"
+[status_lunch]
+other = "Lunch in progress"
+[status_thanks]
+other = "Thank you for being part of BSides Aarhus 2026!"
+
+# Homepage
+[home_about_title]
+other = "About BSides Aarhus"
+[home_about_subtitle]
+other = "A community-driven security conference in the heart of Denmark"
+[home_highlights_title]
+other = "Conference Highlights"
+[home_feature_agenda]
+other = "Two-Track Agenda"
+[home_feature_agenda_desc]
+other = "A full day of talks across two parallel tracks covering the latest in security."
+[home_feature_cfp]
+other = "Call for Papers"
+[home_feature_cfp_desc]
+other = "Share your knowledge. Our CFP is open — submit your talk proposal today."
+[home_feature_cfp_desc_closed]
+other = "Our CFP has closed. Thank you to everyone who submitted a proposal!"
+[home_feature_cfp_desc_schedule]
+other = "The agenda is live! Check out the talks lined up for BSides Aarhus 2026."
+[home_feature_tickets]
+other = "Tickets Available"
+[home_feature_tickets_desc]
+other = "Secure your spot. Human, student, and community friend tickets are now available."
+[home_feature_sponsors]
+other = "Our Sponsors"
+[home_feature_sponsors_desc]
+other = "BSides Aarhus is made possible by our amazing sponsors and partners."
+[home_feature_venue]
+other = "The Venue"
+[home_feature_venue_desc]
+other = "INCUBA Next in Katrinebjerg — Aarhus's tech and university quarter."
+[home_feature_faq]
+other = "FAQ"
+[home_feature_faq_desc]
+other = "Got questions? Find answers about tickets, the venue, and what to bring."
+
+[faq_all]
+other = "All"
+
+[home_venue_title]
+other = "The Venue"
+[home_venue_subtitle]
+other = "Located in the heart of Aarhus's technology district"
+[home_venue_desc]
+other = "A modern innovation hub in Katrinebjerg — Aarhus's tech and university quarter. Great facilities, easy to reach by bus or bike, and surrounded by the city's IT community."
+[home_venue_cta]
+other = "Venue Details"
+
+[home_recap_title]
+other = "Recap from BSides Aarhus 2025"
+[home_recap_subtitle]
+other = "Missed last year? Catch the highlights from our inaugural conference."
+[home_recap_fallback]
+other = "Your browser does not support the video element."
+
+[home_sponsors_title]
+other = "Sponsors & Partners"
+[home_sponsors_subtitle]
+other = "Thank you to the organizations that make BSides Aarhus possible"
+
+# Agenda
+[agenda_track]
+other = "Track"
+[agenda_track1]
+other = "Store aud"
+[agenda_track2]
+other = "Lille aud"
+[agenda_time]
+other = "Time"
+[agenda_tba]
+other = "To Be Announced"
+[agenda_abstract]
+other = "Abstract"
+[agenda_show_more]
+other = "Show more"
+[agenda_show_less]
+other = "Show less"
+[session_speakers]
+other = "Speakers"
+[session_topics]
+other = "Topics"
+[session_slides]
+other = "Slides"
+[session_slides_download]
+other = "Download slides (PDF)"
+[topics_title]
+other = "Topics"
+[topics_intro]
+other = "Browse sessions by topic — security disciplines, technologies, and frameworks covered at BSides Aarhus 2026."
+[topic_intro]
+other = "Sessions at BSides Aarhus 2026 covering this topic."
+[nav_topics]
+other = "Topics"
+[speaker_sessions]
+other = "Sessions"
+[speaker_website]
+other = "Website"
+[speaker_company]
+other = "Company"
+[speakers_all]
+other = "All speakers"
+[nav_sessions]
+other = "Sessions"
+[nav_speakers]
+other = "Speakers"
+
+# Tickets
+[tickets_human]
+other = "Human Ticket"
+[tickets_community_friend]
+other = "Community Friend Ticket"
+[tickets_student]
+other = "Student Ticket"
+[tickets_free]
+other = "Free"
+[tickets_buy]
+other = "Buy Tickets"
+[tickets_apply]
+other = "Apply for Free Ticket"
+[tickets_waitlist]
+other = "Join the Waitlist"
+[tickets_perk_access]
+other = "Full day conference access"
+[tickets_perk_tracks]
+other = "Two parallel tracks of talks"
+[tickets_perk_food]
+other = "Breakfast, lunch & refreshments"
+[tickets_perk_networking]
+other = "Networking sessions"
+[tickets_perk_afterparty]
+other = "Afterparty access"
+[tickets_perk_support]
+other = "Support the BSides Aarhus community"
+[tickets_student_note]
+other = "Requires confirmation — apply and await approval"
+[tickets_vat_note]
+other = "All prices are incl. 25% VAT. A small service fee is added at checkout."
+
+# Sponsors
+[sponsors_become_title]
+other = "Become a Sponsor"
+[sponsors_become_text]
+other = "Interested in sponsoring BSides Aarhus 2026? We offer several sponsorship tiers. Get in touch to learn more about the benefits."
+[sponsors_contact]
+other = "Contact Us About Sponsorship"
+
+# CFP
+[cfp_open]
+other = "CFP is Open — Deadline: April 10, 2026"
+[cfp_closed]
+other = "CFP is Closed — Thank You for All Submissions!"
+[cfp_review]
+other = "Proposals are being reviewed. Speakers will be notified by April 20."
+[cfp_schedule]
+other = "The agenda has been published!"
+[cfp_submit_note]
+other = "Submit your proposal through Sessionize. Include a title, abstract, and brief bio."
+[cfp_submit]
+other = "Submit Your Talk"
+[cfp_view_schedule]
+other = "View the Agenda"
+
+# Footer
+[footer_tagline]
+other = "A community-driven security conference in Aarhus, Denmark."
+[footer_conference]
+other = "Conference"
+[footer_info]
+other = "Information"
+[footer_connect]
+other = "Connect"
+[footer_coc]
+other = "Code of Conduct"
+[footer_rights]
+other = "All rights reserved."
+[footer_past_events]
+other = "Past Events"
+[footer_past_2025]
+other = "2025 Kickoff"
+
+# Ticket Availability
+[tickets_sold_label]
+other = "tickets sold"
+[tickets_sold_hero]
+other = "tickets already claimed!"
+[tickets_remaining]
+other = "remaining"
+[tickets_in_basket_label]
+other = "currently in baskets"
+[tickets_sold_out]
+other = "Sold Out"
+[tickets_just_sold]
+other = "Someone just grabbed a ticket!"
+
+# Privacy
+[footer_privacy]
+other = "Privacy Policy"
+[footer_cookie_settings]
+other = "Cookie Settings"
+
+# Language
+[lang_switch]
+other = "Dansk"

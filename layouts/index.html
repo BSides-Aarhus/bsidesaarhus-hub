@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $lang := site.Language.Lang }}
+<section class="hero hero--org">
+  <div class="hero-content">
+    <h1>BSides <span class="accent">Aarhus</span></h1>
+    <p class="hero-date">{{ if eq $lang "da" }}Fællesskabsdrevet sikkerhedskonference · Aarhus, Danmark{{ else }}Community-driven security conference · Aarhus, Denmark{{ end }}</p>
+    <div class="hero-cta">
+      <a href="#editions" class="btn btn-primary btn-lg">{{ if eq $lang "da" }}Se udgaver{{ else }}Browse editions{{ end }}</a>
+      <a href="{{ "/sponsors/" | relLangURL }}" class="btn btn-secondary btn-lg">{{ if eq $lang "da" }}Sponsorer{{ else }}Sponsors{{ end }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow">
+    {{ .Content }}
+  </div>
+</section>
+
+<section class="section" id="editions">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ if eq $lang "da" }}Udgaver{{ else }}Editions{{ end }}</h2>
+    </div>
+    <div class="editions-grid">
+      {{ range site.Data.editions.editions }}
+      <a class="edition-card" href="{{ .url }}">
+        <span class="edition-year">{{ .year }}</span>
+        <h3>{{ .title }}</h3>
+        <p class="edition-date">{{ index .date $lang }} · {{ .venue }}</p>
+        <p class="edition-tagline">{{ index .tagline $lang }}</p>
+        <span class="edition-link">{{ if eq $lang "da" }}Besøg sitet →{{ else }}Visit site →{{ end }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,40 @@
+{{ $lang := site.Language.Lang }}
+{{/* Cross-year sponsor grid: one card per sponsor with a year badge per edition,
+     grouped by the highest tier the sponsor has ever held. */}}
+{{ $tierMeta := dict }}
+{{ range site.Data.sponsors.tiers }}{{ $tierMeta = merge $tierMeta (dict .level (index .name $lang)) }}{{ end }}
+
+{{ range site.Data.sponsors.tiers }}
+  {{ $level := .level }}
+  {{/* Sponsors whose top (first-listed) edition tier matches this level. */}}
+  {{ $group := where site.Data.sponsors.sponsors "editions" "!=" nil }}
+  {{ $inTier := slice }}
+  {{ range $group }}
+    {{ $top := index .editions 0 }}
+    {{ if eq $top.tier $level }}{{ $inTier = $inTier | append . }}{{ end }}
+  {{ end }}
+  {{ if $inTier }}
+  <div class="sponsor-tier sponsor-tier--{{ $level }}">
+    <h3>{{ index .name $lang }}</h3>
+    <div class="sponsor-list">
+      {{ range $inTier }}
+      {{ $desc := "" }}{{ with .description }}{{ $desc = index . $lang }}{{ end }}
+      <div class="sponsor-card">
+        <a class="sponsor-logo-link{{ if .darkBg }} sponsor-logo--light-bg{{ end }}" href="{{ .url }}" target="_blank" rel="noopener">
+          <img src="{{ .logo }}" alt="{{ .name }}" loading="lazy">
+        </a>
+        <div class="sponsor-body">
+          <h4 class="sponsor-name"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></h4>
+          <div class="sponsor-badges">
+            {{ range sort .editions "year" }}
+            <a class="sponsor-badge" href="https://{{ .year }}.bsidesaarhus.dk/" title="{{ index $tierMeta .tier }} · {{ .year }}">{{ .year }}</a>
+            {{ end }}
+          </div>
+          {{ with $desc }}<p class="sponsor-description">{{ . | safeHTML }}</p>{{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+{{ end }}

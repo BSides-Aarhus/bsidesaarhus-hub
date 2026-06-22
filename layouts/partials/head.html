@@ -1,0 +1,115 @@
+<!-- Cookie Consent CSS (deferred — banner appears after first paint) -->
+<link rel="preload" href="{{ "vendor/cookieconsent/cookieconsent.css" | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ "vendor/cookieconsent/cookieconsent.css" | relURL }}"></noscript>
+
+<!-- Google Consent Mode v2: Set defaults BEFORE any Google tag loads -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'analytics_storage': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied'
+  });
+</script>
+
+<!-- Google tag (gtag.js) — blocked until consent via data-category -->
+<script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-B901TPS7BK"></script>
+<script type="text/plain" data-category="analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-B901TPS7BK');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+
+{{/* Title resolution */}}
+{{ $title := "" }}
+{{ if .IsHome }}
+  {{ $title = site.Title }}
+{{ else if .Params.metaTitle }}
+  {{ $title = .Params.metaTitle }}
+{{ else if eq .Section "speakers" }}
+  {{ $title = printf "%s%s | %s" .Title (cond (ne (string .Params.tagline) "") (printf " – %s" .Params.tagline) "") site.Title }}
+{{ else if eq .Section "sessions" }}
+  {{ $title = printf "%s | %s" .Title site.Title }}
+{{ else }}
+  {{ $title = printf "%s | %s" .Title site.Title }}
+{{ end }}
+
+{{/* Description resolution: explicit Description → first 160 chars of content → site default */}}
+{{ $desc := .Description }}
+{{ if not $desc }}
+  {{ $plain := .Plain | plainify | replaceRE "\\s+" " " | strings.TrimSpace }}
+  {{ if gt (len $plain) 30 }}{{ $desc = $plain | truncate 160 "…" }}{{ end }}
+{{ end }}
+{{ if not $desc }}{{ $desc = site.Params.description }}{{ end }}
+
+{{/* OG image: speaker pages use their photo when available */}}
+{{ $ogImage := site.Params.ogImage | absURL }}
+{{ $ogImageDefault := true }}
+{{ if and (eq .Section "speakers") (.File) }}
+  {{ $slug := .File.TranslationBaseName }}
+  {{ range slice "jpg" "png" "webp" "jpeg" }}
+    {{ $p := printf "/images/speakers/%s.%s" $slug . }}
+    {{ if fileExists (printf "static%s" $p) }}
+      {{ $ogImage = $p | absURL }}
+      {{ $ogImageDefault = false }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* OG type per section */}}
+{{ $ogType := "website" }}
+{{ if eq .Section "speakers" }}{{ $ogType = "profile" }}
+{{ else if not .IsHome }}{{ $ogType = "article" }}{{ end }}
+
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<!-- Hreflang -->
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end }}
+{{ range .AllTranslations }}{{ if eq .Language.Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ .Title | default site.Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:image" content="{{ $ogImage }}">
+{{ if $ogImageDefault }}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{{ end }}<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title | default site.Title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+
+<!-- Favicons -->
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+<link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+
+{{ partial "schema-organization.html" . }}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+{{ partial "critical-css.html" . }}
+<link rel="preload" href="{{ "css/main.css" | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ "css/main.css" | relURL }}"></noscript>
+
+<!-- Cloudflare Web Analytics — cookieless, no consent needed, works in privacy browsers -->
+{{ with site.Params.cfAnalyticsToken }}<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}

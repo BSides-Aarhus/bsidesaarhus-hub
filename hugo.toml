@@ -1,0 +1,39 @@
+baseURL = "https://bsidesaarhus.dk/"
+title = "BSides Aarhus"
+languageCode = "en"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+
+[params]
+  description = "BSides Aarhus is a community-driven information security conference in Aarhus, Denmark."
+  organizerName = "BSides Aarhus"
+  logo = "/images/logo.png"
+  linkedinURL = "https://www.linkedin.com/company/bsides-aarhus/"
+  twitterURL = "https://x.com/BSidesAarhus"
+  instagramURL = "https://www.instagram.com/bsidesaarhus/"
+  discordURL = "https://discord.com/invite/XCUja4Q"
+  githubURL = "https://github.com/BSides-Aarhus"
+  ogImage = "/images/og-image.png"
+  # Cloudflare Web Analytics — cookieless baseline analytics
+  cfAnalyticsToken = "0eac6392764b4889a99edf2624fbbaad"
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    weight = 1
+  [languages.da]
+    languageName = "Dansk"
+    weight = 2
+    title = "BSides Aarhus"
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

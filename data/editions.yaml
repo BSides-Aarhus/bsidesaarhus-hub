@@ -1,0 +1,24 @@
+# BSides Aarhus editions. Each year is its own site on a subdomain.
+# Add a new edition here and it appears on the hub landing page.
+editions:
+  - year: 2026
+    url: "https://2026.bsidesaarhus.dk/"
+    title: "BSides Aarhus 2026"
+    date:
+      en: "June 20, 2026"
+      da: "20. juni 2026"
+    venue: "INCUBA Next, Katrinebjerg, Aarhus"
+    tagline:
+      en: "Two tracks of talks on offensive and defensive security."
+      da: "To spor af foredrag om offensiv og defensiv sikkerhed."
+
+  - year: 2025
+    url: "https://2025.bsidesaarhus.dk/"
+    title: "BSides Aarhus 2025 — Kickoff"
+    date:
+      en: "June 14, 2025"
+      da: "14. juni 2025"
+    venue: "EAAA, Aarhus"
+    tagline:
+      en: "The kickoff conference after the association's relaunch."
+      da: "Kickoff-konferencen efter foreningens genstart."

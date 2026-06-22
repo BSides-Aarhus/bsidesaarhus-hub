@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <picture>
+          <source srcset="{{ "images/logo.webp" | relURL }}" type="image/webp">
+          <img src="{{ "images/logo.png" | relURL }}" alt="BSides Aarhus" class="footer-logo-img">
+        </picture>
+        <p>{{ i18n "footer_tagline" }}</p>
+      </div>
+      <div class="footer-links">
+        <h4>{{ if eq site.Language.Lang "da" }}Organisation{{ else }}Organisation{{ end }}</h4>
+        <ul>
+          <li><a href="{{ "/#editions" | relLangURL }}">{{ if eq site.Language.Lang "da" }}Udgaver{{ else }}Editions{{ end }}</a></li>
+          <li><a href="{{ "/sponsors/" | relLangURL }}">{{ if eq site.Language.Lang "da" }}Sponsorer{{ else }}Sponsors{{ end }}</a></li>
+          <li><a href="{{ "/code-of-conduct/" | relLangURL }}">{{ i18n "footer_coc" }}</a></li>
+          <li><a href="{{ "/privacy/" | relLangURL }}">{{ i18n "footer_privacy" }}</a></li>
+          <li><a href="#" data-cc="show-preferencesModal">{{ i18n "footer_cookie_settings" }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>{{ i18n "footer_connect" }}</h4>
+        <ul>
+          <li><a href="{{ site.Params.linkedinURL }}" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="{{ site.Params.twitterURL }}" target="_blank" rel="noopener">X (Twitter)</a></li>
+          <li><a href="{{ site.Params.instagramURL }}" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="{{ site.Params.discordURL }}" target="_blank" rel="noopener">VSec Discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ now.Year }} BSides Aarhus. {{ i18n "footer_rights" }}</p>
+      <p>Foreningen BSides Aarhus · CVR: 45501175</p>
+    </div>
+  </div>
+</footer>
